@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Sistema de Gestão</title>
+</head>
+<body>
+  <h1>Sistema de Gestão</h1>
+  <form action="/add" method="post">
+    <input type="text" name="nome" placeholder="Novo item" required>
+    <button type="submit">Adicionar</button>
+  </form>
+  <ul>
+    {% for item in itens %}
+      <li>{{ item['nome'] }} <a href="{{ url_for('delete', id=item['id']) }}">Excluir</a></li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
